@@ -36,7 +36,7 @@ char* read_file_to_string(FILE *file){
 }
 
 bool is_operator(char ch){
-	if(strchr("=+-*/",ch)!=NULL) return true;
+	if(strchr("=.+-*/",ch)!=NULL) return true;
 	return false;
 }
 int double_capacity(Token** list,int items,int max){
@@ -174,7 +174,7 @@ Token* Lex(char* Data){
 				root[++items-1] = tk;
 				max_len = double_capacity(&root,items,max_len);
 			}
-			//printf("start : %d, len : %d\n",start,len);
+			//printf("start : %d, len : %d, col : %d\n",start,len,col);
 			col += len;
 		}
 		else if(isdigit(ch)){ //Numbers
@@ -235,8 +235,8 @@ Token* Lex(char* Data){
 					oper = U_OP;
 				}
 			}
-			
 			Token tk = {.type = oper, .index = start, .length = len, .line = line, .col = col};
+			col += len;
 			root[++items-1] = tk;
 			max_len = double_capacity(&root,items,max_len);
 		}
