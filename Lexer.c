@@ -36,7 +36,7 @@ char* read_file_to_string(FILE *file){
 }
 
 bool is_operator(char ch){
-	if(strchr("=.+-*/",ch)!=NULL) return true;
+	if(strchr("=!.+-*/",ch)!=NULL) return true;
 	return false;
 }
 int double_capacity(Token** list,int items,int max){
@@ -168,12 +168,9 @@ Token* Lex(char* Data){
 			while(isalnum(Data[index]) || Data[index]=='_'){
 				len++;index++;
 			}
-			if(Data[index]=='.'){} // For callable Token like module or class object
-			else{
-				Token tk = {.type = NAME, .index = start, .length = len, .line = line, .col = col};
-				root[++items-1] = tk;
-				max_len = double_capacity(&root,items,max_len);
-			}
+			Token tk = {.type = NAME, .index = start, .length = len, .line = line, .col = col};
+			root[++items-1] = tk;
+			max_len = double_capacity(&root,items,max_len);
 			//printf("start : %d, len : %d, col : %d\n",start,len,col);
 			col += len;
 		}
@@ -218,7 +215,7 @@ Token* Lex(char* Data){
 		else if(is_operator(ch)){ // Operator
 			int len =1,start = index++;
 			found_char = true;
-			TokenType oper;
+			TokenType oper=B_OP;
 			if(ch=='='){
 			  oper = ASSIGN;
 			  if(Data[index]=='='){
@@ -229,9 +226,10 @@ Token* Lex(char* Data){
 			else{
 				 if(is_operator(Data[index])){ // Double character operator
 					len++;
-					oper =(Data[index++]=='=')? B_OP:U_OP;
+					oper =(Data[index]=='=' || Data[index]=='*')? B_OP:U_OP;
+					index++;
 				}
-				if(len==1 && Data[start-1]==' ' && (isalpha(Data[index])||isdigit(Data[index]))){
+				if(len==1 && (Data[start-1]==' ' || Data[start-1]=='=')&& (isalpha(Data[index])||isdigit(Data[index]))){
 					oper = U_OP;
 				}
 			}

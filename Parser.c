@@ -15,6 +15,9 @@ ASTNode *UnaryParse(Token tk,ASTNode nd, char *Data){
 	uop->Operand = nd;
 	return (ASTNode*)uop;
 }
+
+int checkPower(Token curr,Token prev,char* Data){
+	if(curr.len==1){
 ASTNode *AssignParse(Token * tokens, char *Data, int *idx){
 	int index = *idx;
 	// define stacks for Parse
@@ -27,11 +30,13 @@ ASTNode *AssignParse(Token * tokens, char *Data, int *idx){
 		{
 		// if a unary operator
 		case U_OP:
-			if (op_top != -1){
-				// if operation stack not empty
-				while (true){
-					if(Op_stack[op_top].type == U_OP){ // Unary operator has always the most precedence
-						Node_stack[node_top] = UnaryParse(tokens[index],Node_stack[node_top],Data);
-					}else{// if it is binary operation check precedence
-						
-						
+			while (Op_stack[op_top].type == U_OP && op_top!=-1){
+				Node_stack[node_top] = UnaryParse(tokens[index],Node_stack[node_top],Data);
+				op_top--;
+			}
+			Op_stack[++op_top] = tokens[index];
+			break;
+		case B_OP:
+			while(op_top!=-1){
+				if(checkPower(tokens[index],Op_stack[op_top],Data)<=0){
+					BinaryParse()
