@@ -49,7 +49,7 @@ int double_capacity(Token** list,int items,int max){
 	}
 	return max;
 }
-void printTokens(Token* tokens,char* Data){
+void printTokens(Token* tokens,const char* Data){
 	int i=0;
 	char sub[30];
 	while(tokens[i].type != END_TOK){
@@ -100,7 +100,7 @@ void printTokens(Token* tokens,char* Data){
 void freeTokens(Token* tokens){
 	free(tokens);
 }
-Token* Lex(char* Data){
+Token* Lex(const char* Data){
 	int line=0,col=0,index=0,length=strlen(Data);
 	int num_indent = 0;
 	bool found_char = false;

@@ -8,7 +8,7 @@ typedef struct{
 	int index, length, line, col;
 } Token;
 char* read_file_to_string(FILE *file);
-Token* Lex(char*);
-void printTokens(Token*,char*);
+Token* Lex(const char*);
+void printTokens(Token*,const char*);
 void freeTokens(Token*);
 #endif
